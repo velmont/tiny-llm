@@ -1,6 +1,6 @@
 # tiny-llm
 
-A tiny, dependency-free character language model.
+A tiny, dependency-free character language model with a small FAQ search helper.
 
 This project is intentionally small. It demonstrates the core language-model loop:
 
@@ -36,6 +36,18 @@ Generate from a saved checkpoint:
 python3 -m tiny_llm.generate --checkpoint checkpoints/sample.json --prompt "tiny"
 ```
 
+Ask a question with the FAQ search helper:
+
+```bash
+python3 -m tiny_llm.ask "RAG가 뭐야?"
+```
+
+Show which FAQ entry matched:
+
+```bash
+python3 -m tiny_llm.ask "RAG가 뭐야?" --show-source
+```
+
 ## Test
 
 ```bash
@@ -49,5 +61,7 @@ python3 -m unittest discover -s tests
 - `tiny_llm/model.py`: trainable next-token model
 - `tiny_llm/train.py`: training CLI
 - `tiny_llm/generate.py`: checkpoint generation CLI
+- `tiny_llm/qa.py`: FAQ search helper
+- `tiny_llm/ask.py`: FAQ question-answering CLI
+- `data/faq.json`: sample FAQ knowledge base
 - `tests/`: regression tests
-
