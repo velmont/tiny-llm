@@ -1,0 +1,5 @@
+tiny language models learn by predicting the next character.
+the model reads a short context and guesses what should come next.
+after many tiny updates, common patterns become easier to sample.
+this sample is small on purpose so the training loop stays easy to inspect.
+
